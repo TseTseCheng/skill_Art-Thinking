@@ -25,7 +25,7 @@ const bad = (why) => ({ ok: false, why });
 
 const marketplace = JSON.parse(read(".claude-plugin/marketplace.json"));
 const plugin = JSON.parse(read(".claude-plugin/plugin.json"));
-const skillMd = read("thinking/SKILL.md");
+const skillMd = read("art-thinking/SKILL.md");
 const front = Object.fromEntries(
   (skillMd.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "")
     .split("\n")
@@ -150,7 +150,7 @@ const tree = [
     check: () => {
       let note = "";
       try { sh("git fetch origin --quiet"); } catch { note = "（沒連上 GitHub，用上次抓到的版本比）"; }
-      const paths = ["thinking", ".claude-plugin", "README.md", "images"];
+      const paths = ["art-thinking", ".claude-plugin", "README.md", "images"];
       const diff = sh(`git diff --name-only origin/main -- ${paths.join(" ")}`).trim();
       const untracked = sh(`git ls-files --others --exclude-standard -- ${paths.join(" ")}`).trim();
       const files = [diff, untracked].filter(Boolean).join("\n").split("\n").filter(Boolean);
@@ -186,7 +186,7 @@ const tree = [
     id: "refs", parent: "content", label: "提到的參考檔都在",
     check: () => {
       const refs = [...new Set(skillMd.match(/references\/[\w-]+\.md/g) ?? [])];
-      const missing = refs.filter((r) => !existsSync(join(ROOT, "thinking", r)));
+      const missing = refs.filter((r) => !existsSync(join(ROOT, "art-thinking", r)));
       if (!refs.length) return bad("主檔沒有提到任何參考檔");
       return missing.length ? bad(`找不到：${missing.join("、")}`) : ok();
     },
@@ -201,7 +201,7 @@ const tree = [
   {
     id: "patterns", parent: "content", label: "行為 pattern 數量跟目錄一致",
     check: () => {
-      const p = read("thinking/references/patterns.md");
+      const p = read("art-thinking/references/patterns.md");
       const said = Number(p.match(/^#\s*(\d+)\s+behavior patterns/m)?.[1]);
       const contents = p.split(/^## Contents/m)[1]?.split(/^---/m)[0] ?? "";
       const listed = (contents.match(/^\d+\.\s/gm) ?? []).length;

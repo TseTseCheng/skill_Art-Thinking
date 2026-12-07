@@ -20,7 +20,7 @@
 
 ## Skill 在哪
 
-skill 放在 [thinking/](thinking/)，檔案本身是英文寫的，但會用你說話的語言回覆（簡體就回簡體，繁體就回繁體，英文就回英文）。
+skill 放在 [art-thinking/](art-thinking/)，檔案本身是英文寫的，但會用你說話的語言回覆（簡體就回簡體，繁體就回繁體，英文就回英文）。
 
 ## 怎麼安裝
 
@@ -38,7 +38,7 @@ claude plugin install art@art-thinking-skills
 claude plugin marketplace update art-thinking-skills
 ```
 
-用 plugin 裝的話，指令會帶 plugin 名稱：`/art:thinking`。
+用 plugin 裝的話，指令會帶 plugin 名稱：`/art:art-thinking`。
 
 以前裝過舊名字 `art-thinking-en` 的電腦，要先移除舊的再裝新的（改名不會自動接上）：
 
@@ -50,13 +50,13 @@ claude plugin uninstall art-thinking-en@art-thinking-skills
 把資料夾整個複製到你的個人 skill 資料夾：
 
 ```powershell
-Copy-Item -Recurse "D:\Github\skill_Art-Thinking\thinking" "$env:USERPROFILE\.claude\skills\thinking"
+Copy-Item -Recurse "D:\Github\skill_Art-Thinking\art-thinking" "$env:USERPROFILE\.claude\skills\art-thinking"
 ```
 
 只想在某個專案裡用的話，改複製到那個專案的 `.claude\skills\` 資料夾。
 
 ### claude.ai 網頁版或桌面 App 的聊天
-1. 把 `thinking` 資料夾壓成 ZIP（資料夾名稱要跟 skill 名稱一樣）。
+1. 把 `art-thinking` 資料夾壓成 ZIP（資料夾名稱要跟 skill 名稱一樣）。
 2. 打開 Customize → Skills → 「+」→ Upload a skill，上傳 ZIP。
 3. 需要在 Settings → Capabilities 開啟程式碼執行。
 
@@ -65,7 +65,7 @@ Copy-Item -Recurse "D:\Github\skill_Art-Thinking\thinking" "$env:USERPROFILE\.cl
 ## 怎麼用
 
 有兩種方式叫它出來：
-- **直接打指令**：`/art:thinking`（手動複製安裝的話是 `/thinking`），後面接你要說的話。
+- **直接打指令**：`/art:art-thinking`（手動複製安裝的話是 `/art-thinking`），後面接你要說的話。
 - **讓它自己判斷**：講到「用我的思維」「更有創造力」「客戶用不起來」「不知道意義」「整理我說的話」這類話時，AI 會自己用。
 
 ### 可以拿來做的事
@@ -116,7 +116,7 @@ evals/                       回覆測試：真的問問題，看回覆有沒有
     latest.json              最近一次回覆測試的結果
 images/
   before-after.svg           README 最上面的前後對照圖
-thinking/                    skill 本體
+art-thinking/                skill 本體
   SKILL.md                   主流程：一個標準、五種情境、回覆格式
   references/
     moves.md                 招式表：把 A 變成 B
@@ -133,7 +133,7 @@ One test drives everything: **can someone who receives the work get it moving wi
 
 The picture at the top shows the difference: asked the same question, an ordinary AI lists many options; Art Thinking gives one proposal that fits on a phone screen.
 
-The skill lives in `thinking/`. It is written in English and replies in whatever language the user writes in.
+The skill lives in `art-thinking/`. It is written in English and replies in whatever language the user writes in.
 
 ## Install
 
@@ -142,7 +142,7 @@ The skill lives in `thinking/`. It is written in English and replies in whatever
   claude plugin marketplace add TseTseCheng/skill_Art-Thinking
   claude plugin install art@art-thinking-skills
   ```
-  Then turn on auto-update: `/plugin` → Marketplaces → `art-thinking-skills` → enable auto-update. Every push is picked up as a new version. Invoke it as `/art:thinking`.
+  Then turn on auto-update: `/plugin` → Marketplaces → `art-thinking-skills` → enable auto-update. Every push is picked up as a new version. Invoke it as `/art:art-thinking`.
 - **Claude Code (manual, no updates)**: copy the folder to `~/.claude/skills/` (personal) or `<project>/.claude/skills/` (project only).
 - **claude.ai / desktop chat**: zip the folder (folder name must match the skill name), then Customize → Skills → + → Upload a skill. Code execution must be enabled in Settings → Capabilities.
 - Skills don't sync between Claude Code, claude.ai and the API; install on each.
