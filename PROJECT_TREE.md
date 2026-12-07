@@ -22,10 +22,9 @@ node checks/run.mjs --evals
 **給 AI 的規則**：動手前先讀這棵樹；改完重跑一次，回報還有哪些紅、綠了幾成。壞掉時沿著線往下找，找到第一個紅的節點。
 
 <!-- tree:start -->
-**85% 綠**　自動檢查 17/20 過　·　3 項要人看　·　上次檢查 2026/11/26 04:29:43
+**90% 綠**　自動檢查 18/20 過　·　3 項要人看　·　上次檢查 2026/12/7 22:26:23
 
 **還是紅的**
-- 別人拿到的就是這裡這一版：這些還沒推上 GitHub：.claude-plugin/marketplace.json、README.md、.claude-plugin/plugin.json
 - 不用編號清單：沒過：no-numbered-lists 1/2
 - 把一長串話整理好再請人確認：沒過：asks-to-confirm 0/1
 
@@ -39,12 +38,12 @@ node checks/run.mjs --evals
 ```mermaid
 graph TD
   root["拿到的人不用問就能讓它動起來"]:::red
-  install["兩行指令就裝得起來"]:::red
+  install["兩行指令就裝得起來"]:::green
   manifest["安裝設定檔格式正確"]:::green
   skillPath["安裝設定指到 skill 資料夾"]:::green
   realInstall["在乾淨的環境真的裝一次，skill 有出現"]:::green
   readmeCommands["說明書上的指令跟設定一致"]:::green
-  pushed["別人拿到的就是這裡這一版"]:::red
+  pushed["別人拿到的就是這裡這一版"]:::green
   trigger["該出現的時候會自己出現"]:::green
   frontmatter["skill 名稱和說明格式正確"]:::green
   phrases["說明裡有觸發的關鍵句"]:::green
